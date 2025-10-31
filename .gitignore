@@ -1,0 +1,5 @@
+# Arquivo de token
+.env
+
+# Pasta de dependências
+/node_modules

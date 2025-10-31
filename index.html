@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT PAINEL</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>RT PAINEL</h1>
+            <div class="menu-container">
+                <button id="mainMenuBtn" title="Opções">•••</button>
+                <div id="mainMenu" class="menu-dropdown hidden">
+                    <a href="#" data-panel="webhookSenderPanel">Webhook Sender</a>
+                    <a href="#" class="disabled-link" title="Em breve">Criador de Embed</a>
+                    <a href="#" class="disabled-link" title="Em breve">Comandos de Bot</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="welcomePanel" class="panel">
+            <h2>Bem-vindo ao seu painel de controle.</h2>
+            <p>Use o menu (•••) no canto superior direito para selecionar uma ferramenta.</p>
+        </div>
+
+        <div id="webhookSenderPanel" class="panel hidden">
+            <div class="webhook-management">
+                <div class="input-group">
+                    <label for="webhookUrl">Adicionar Nova URL de Webhook:</label>
+                    <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." required>
+                    <button id="addWebhookBtn">Adicionar</button>
+                </div>
+        
+                <div id="webhookSelectorContainer" class="input-group hidden">
+                    <label for="webhookSelector">Selecionar Webhook Salvo:</label>
+                    <select id="webhookSelector"></select>
+                    <button id="removeWebhookBtn">Remover</button>
+                </div>
+            </div>
+    
+            <div id="configPanel" class="config-panel hidden">
+                <h2>Configurar e Enviar Mensagem</h2>
+    
+                <div class="form-section">
+                    <label for="messageContent">Conteúdo da Mensagem:</label>
+                    <textarea id="messageContent" rows="3" placeholder="Sua mensagem principal aqui..."></textarea>
+                </div>
+    
+                <div class="form-section checkbox-group">
+                    <input type="checkbox" id="useEmbed">
+                    <label for="useEmbed">Usar Embed?</label>
+                </div>
+    
+                <div id="embedConfig" class="embed-config hidden">
+                    <h3>Configurações do Embed</h3>
+                    <div class="form-section">
+                        <label for="embedTitle">Título:</label>
+                        <input type="text" id="embedTitle" placeholder="Título chamativo do seu embed">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedDescription">Descrição:</label>
+                        <textarea id="embedDescription" rows="4" placeholder="Detalhes e informações importantes..."></textarea>
+                    </div>
+                    <div class="form-section">
+                        <label for="embedColor">Cor:</label>
+                        <input type="color" id="embedColorPicker" value="#7B00FF">
+                        <input type="text" id="embedColor" placeholder="#7B00FF" value="#7B00FF">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedAuthorName">Nome do Autor:</label>
+                        <input type="text" id="embedAuthorName" placeholder="Nome que aparecerá como autor">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedAuthorIcon">URL do Ícone do Autor:</label>
+                        <input type="url" id="embedAuthorIcon" placeholder="https://example.com/icon.png">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedImageUrl">URL da Imagem:</label>
+                        <input type="url" id="embedImageUrl" placeholder="https://example.com/large-image.png">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedThumbnailUrl">URL da Miniatura (Thumbnail):</label>
+                        <input type="url" id="embedThumbnailUrl" placeholder="https://example.com/thumbnail.png">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedFooterText">Texto do Rodapé:</label>
+                        <input type="text" id="embedFooterText" placeholder="Informação no rodapé">
+                    </div>
+                    <div class="form-section">
+                        <label for="embedFooterIcon">URL do Ícone do Rodapé:</label>
+                        <input type="url" id="embedFooterIcon" placeholder="https://example.com/footer-icon.png">
+                    </div>
+                </div>
+    
+                <button id="sendMessage" class="send-button">Enviar Mensagem</button>
+                <div id="statusMessage" class="status-message"></div>
+            </div>
+    
+            <div id="historyPanel" class="history-panel hidden">
+                <h2>Histórico de Mensagens</h2>
+                <ul id="messageHistoryList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
